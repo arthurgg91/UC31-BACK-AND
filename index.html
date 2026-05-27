@@ -1,13 +1,13 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Pizzaria</title>
-</head>
-<body>
+{% extends 'base.html' %}
 
-    <h1>{{ nome }}</h1>
+{% block titulo %}
+Página Inicial
+{% endblock %}
 
-    <img src="{{ imagem }}" width="300">
+{% block conteudo %}
+<h2>Bem-vindo à TechFuture</h2>
 
-</body>
-</html>
+<p>
+    A melhor escola técnica para o seu futuro.
+</p>
+{% endblock %}
