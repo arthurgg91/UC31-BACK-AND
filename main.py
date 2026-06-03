@@ -2,24 +2,38 @@ from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
-@app.route("/")
+@app.route('/cadastro', methods=['GET', 'POST'])
+def cadastro():
+
+    mensagem = ""
+
+    if request.method == 'POST':
+        nome = request. form.get('nome')
+        if not nome:
+             mensagem = "O campo nome é brigatório!"
+        else:
+            mensagem = f"Cadastro realizado com sucesso! Bem-vindo, {nome}"
+    return render_template(' cadastro.htnil', mensagem=mensagem)
+
+if __name__ == '__main__':
+    app. run(debug=True)
+
+@app.route('/')
 def formulario():
-    return render_template("index.html")
+    return render_template('index.html')
 
-@app.route("/inscrever", methods=["POST"])
-def inscrever():
-    nickname = request.form.get("nickname")
-    jogo = request.form.get("jogo")
-    email = request.form.get("email")
+@app.route('/validacao', methods=['POST']) 
+def cadastro():
 
-    if (not nickname or len(nickname) < 4 or
-        not jogo or
-        not email):
-        mensagem = "Preencha todos os campos obrigatórios."
-    else:
-        mensagem = "Inscrição realizada com sucesso!"
+    nome = request.form.get('nome', '').strip().title()
+    email = request.form.get(' email', '').strlf().lower()
+    cidade = request. form.get('cidade', '').strip().title()
 
-    return f"<h2>{mensagem}</h2><br><a href='/'>Voltar</a>"
+    return f"""
+    Nome: {nome}<br>
+    Email: {email}<br>
+    Cidade: {cidade}
+    """
 
-if __name__ == "__main__":
+if __name__== '__main__':
     app.run(debug=True)

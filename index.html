@@ -1,13 +1,24 @@
-{% extends 'base.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<hi></hi>Formulario de Cadastro</h1>
 
-{% block titulo %}
-Página Inicial
-{% endblock %}
+<form action="/validacao" method="POST">
 
-{% block conteudo %}
-<h2>Bem-vindo à TechFuture</h2>
+    <label for="nome">Nome: </label><br>
+    <input type="text" id="nome" name="nome"><br><br>
 
-<p>
-    A melhor escola técnica para o seu futuro.
-</p>
-{% endblock %}
+    <Label for="email">E-mail:</label><br>
+    <input type="email" id="email" name="email"><br><br>
+
+<label for="cidade"></label>Cidade:</Label><br>
+<input type="text" i="cidade" name="cidade"><br><br>
+<button type="submit">Cadastrar</button>
+</form>
+</body>
+</html>
