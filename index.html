@@ -1,24 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Preferências do Usuário</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% if tema == 'escuro' %}
+        <style>
+            body {
+                background-color: #222;
+                color: white;
+            }
+        </style>
+    {% endif %}
 </head>
 <body>
-<hi></hi>Formulario de Cadastro</h1>
 
-<form action="/validacao" method="POST">
+    <h1>Projeto Flask com Cookies</h1>
 
-    <label for="nome">Nome: </label><br>
-    <input type="text" id="nome" name="nome"><br><br>
+    {% if nome %}
+        <h2>Olá, {{ nome }}!</h2>
+        <p>Email: {{ email }}</p>
+        <p>Bem-vindo de volta.</p>
+    {% else %}
+        <h2>Nenhum usuário cadastrado.</h2>
+    {% endif %}
 
-    <Label for="email">E-mail:</label><br>
-    <input type="email" id="email" name="email"><br><br>
+    <hr>
 
-<label for="cidade"></label>Cidade:</Label><br>
-<input type="text" i="cidade" name="cidade"><br><br>
-<button type="submit">Cadastrar</button>
-</form>
+    <form action="/salvar" method="POST">
+        <label>Nome:</label><br>
+        <input type="text" name="nome" required><br><br>
+
+        <label>Email:</label><br>
+        <input type="email" name="email" required><br><br>
+
+        <button type="submit">Salvar</button>
+    </form>
+
+    <hr>
+
+    <h3>Escolha um tema:</h3>
+
+    <a href="/tema/claro">
+        <button>Tema Claro</button>
+    </a>
+
+    <a href="/tema/escuro">
+        <button>Tema Escuro</button>
+    </a>
+
 </body>
 </html>
