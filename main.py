@@ -1,39 +1,56 @@
-from flask import Flask, render_template, request
+
+from flask import Flask, render_template, request, redirect, url_for, session
 
 app = Flask(__name__)
+app.secret_key = "minha_secret_key_123"
 
-@app.route('/cadastro', methods=['GET', 'POST'])
-def cadastro():
+USUARIO = "admin"
+SENHA = "1234"
 
+
+@app.route("/")
+def home():
+    return render_template("index.html")
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
     mensagem = ""
 
-    if request.method == 'POST':
-        nome = request. form.get('nome')
-        if not nome:
-             mensagem = "O campo nome é brigatório!"
+    if request.method == "POST":
+        usuario = request.form["usuario"]
+        senha = request.form["senha"]
+
+        if usuario == USUARIO and senha == SENHA:
+            session["usuario"] = usuario
+            return redirect(url_for("dashboard"))
         else:
-            mensagem = f"Cadastro realizado com sucesso! Bem-vindo, {nome}"
-    return render_template(' cadastro.htnil', mensagem=mensagem)
+            mensagem = "Usuário ou senha inválidos!"
 
-if __name__ == '__main__':
-    app. run(debug=True)
+    return render_template("login.html", mensagem=mensagem)
 
-@app.route('/')
-def formulario():
-    return render_template('index.html')
 
-@app.route('/validacao', methods=['POST']) 
-def cadastro():
+@app.route("/dashboard")
+def dashboard():
+    if "usuario" not in session:
+        return redirect(url_for("login"))
 
-    nome = request.form.get('nome', '').strip().title()
-    email = request.form.get(' email', '').strlf().lower()
-    cidade = request. form.get('cidade', '').strip().title()
+    return render_template(
+        "dashboard.html",
+        usuario=session["usuario"]
+    )
 
-    return f"""
-    Nome: {nome}<br>
-    Email: {email}<br>
-    Cidade: {cidade}
-    """
 
-if __name__== '__main__':
+@app.route("/logout")
+def logout():
+    session.pop("usuario", None)
+    return redirect(url_for("login"))
+
+
+@app.route("/rotalogin")
+def rotalogin():
+    return render_template("rotalogin.html")
+
+
+if __name__ == "__main__":
     app.run(debug=True)
